@@ -1,32 +1,37 @@
 import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import AppLayout from '../components/layout/AppLayout'
 import { modules } from '../data/modules'
 import { useAppStore } from '../store/useAppStore'
+import '../App.css'
 
 function HomePage() {
   return (
-    <main>
-      <h1>MicheLife</h1>
-      <p>Home</p>
-    </main>
+    <section className="page-card">
+      <p className="eyebrow">Welcome back</p>
+      <h2>MicheLife home</h2>
+      <p>Choose a module from the navigation to open your workspace.</p>
+    </section>
   )
 }
 
 function ModulePlaceholder({ module }) {
   return (
-    <main>
-      <h1>{module.label}</h1>
+    <section className="page-card">
+      <p className="eyebrow">Module</p>
+      <h2>{module.label}</h2>
       <p>{module.label} placeholder</p>
-    </main>
+    </section>
   )
 }
 
 function NotFoundPage() {
   return (
-    <main>
-      <h1>404</h1>
-      <p>Page not found</p>
-    </main>
+    <section className="page-card">
+      <p className="eyebrow">404</p>
+      <h2>Page not found</h2>
+      <p>Use the navigation to return to a MicheLife module.</p>
+    </section>
   )
 }
 
@@ -46,33 +51,35 @@ function AppRouter() {
 
   return (
     <Routes>
-      <Route
-        path={homeModule.path}
-        element={(
-          <ModuleRoute module={homeModule}>
-            <HomePage />
-          </ModuleRoute>
-        )}
-      />
-      {featureModules.map((module) => (
+      <Route element={<AppLayout />}>
         <Route
-          key={module.id}
-          path={module.path}
+          path={homeModule.path}
           element={(
-            <ModuleRoute module={module}>
-              <ModulePlaceholder module={module} />
+            <ModuleRoute module={homeModule}>
+              <HomePage />
             </ModuleRoute>
           )}
         />
-      ))}
-      <Route
-        path="*"
-        element={(
-          <ModuleRoute module={null}>
-            <NotFoundPage />
-          </ModuleRoute>
-        )}
-      />
+        {featureModules.map((module) => (
+          <Route
+            key={module.id}
+            path={module.path}
+            element={(
+              <ModuleRoute module={module}>
+                <ModulePlaceholder module={module} />
+              </ModuleRoute>
+            )}
+          />
+        ))}
+        <Route
+          path="*"
+          element={(
+            <ModuleRoute module={null}>
+              <NotFoundPage />
+            </ModuleRoute>
+          )}
+        />
+      </Route>
     </Routes>
   )
 }
