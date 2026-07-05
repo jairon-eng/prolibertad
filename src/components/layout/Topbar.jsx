@@ -7,13 +7,13 @@ function Topbar() {
 
   return (
     <header className="topbar">
-      <div>
-        <p className="eyebrow">MicheLife</p>
+      <div className="topbar-title">
+        <p className="eyebrow">Active module</p>
         <h1>{activeModule.label}</h1>
       </div>
       <div className="topbar-status" aria-label="Current workspace">
         <span className="status-dot" aria-hidden="true" />
-        <span>Life OS</span>
+        <span>MicheLife OS</span>
       </div>
     </header>
   )
