@@ -6,9 +6,9 @@ function Sidebar() {
     <aside className="sidebar" aria-label="Primary navigation">
       <NavLink className="brand" to="/" aria-label="MicheLife home">
         <span className="brand-mark">M</span>
-        <span>
+        <span className="brand-copy">
           <strong>MicheLife</strong>
-          <small>Command Center</small>
+          <small>Identity Hub</small>
         </span>
       </NavLink>
 
